@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#edf4ee" />
+  <meta name="description" content="Nature Today — a calm, AI-powered outdoor dashboard." />
+  <title>Nature Today — Your day, outdoors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> A little more outside, a little more often <button id="dismissAd" aria-label="Dismiss">×</button></div>
+  <header class="nav wrap">
+    <a class="brand" href="#"><span class="brand-mark">✳</span><span>nature<span class="brand-light">today</span></span></a>
+    <nav><a class="active" href="#today">Today</a><a href="#insights">Explore</a><a href="#trails">Trails</a></nav>
+    <div class="nav-right"><span class="location"><span>⌖</span> <span id="locationName">Siliguri, IN</span></span><button class="icon-btn" id="refreshBtn" title="Refresh data">↻</button><button class="avatar" id="agentOpen" title="Open AI guide">✦</button></div>
+  </header>
+
+  <main class="wrap" id="today">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sun-dot"></span> YOUR OUTDOOR BRIEFING <span id="dateLabel"></span></div>
+        <h1>Make room<br>for <em>outside.</em></h1>
+        <p class="hero-sub">A clearer picture of the world just beyond your door.</p>
+        <div class="hero-actions"><button class="primary-btn" id="askPlan">✦ Plan my day outside</button><span class="updated" id="updatedAt">Updated just now</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a sunlit mountain landscape">
+        <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="mountain back"></div><div class="mountain mid"></div><div class="mountain front"></div>
+        <div class="hill"></div><div class="tree tree-a"></div><div class="tree tree-b"></div><div class="tree tree-c"></div>
+        <div class="art-label"><span>✳</span> Find your own pace</div>
+      </div>
+    </section>
+
+    <section class="section-head"><div><div class="eyebrow">THE DAILY OUTLOOK</div><h2>Today, in the open air</h2></div><div class="day-toggle"><span>YOUR AREA</span><span class="live"><i></i> LIVE</span></div></section>
+    <section class="dashboard">
+      <article class="outdoor-card">
+        <div class="card-top"><span>OUTDOOR INDEX</span><span class="info">ⓘ</span></div>
+        <div class="index-main"><div class="index-number" id="outdoorScore">86</div><div><div class="index-grade" id="outdoorGrade">Lovely day</div><p>Conditions are looking<br>good for getting out.</p></div></div>
+        <div class="score-track"><span id="scoreBar"></span></div>
+        <div class="score-foot"><span>TAKE IT EASY</span><span>GET OUT THERE</span></div>
+        <div class="index-bottom"><span>✦</span> Your best window is <b id="bestWindow">10 AM – 1 PM</b></div>
+      </article>
+      <article class="metric-card temp-card"><div class="metric-label">TEMPERATURE <span>☼</span></div><div class="metric-value" id="temperature">27°<small>C</small></div><div class="metric-note" id="weatherDesc">Partly cloudy</div><div class="mini-sky">☀︎ <span>Feels like <b id="feelsLike">29°</b></span></div></article>
+      <article class="metric-card"><div class="metric-label">WIND <span>↗</span></div><div class="metric-value" id="wind">8<small> km/h</small></div><div class="metric-note">Gentle breeze</div><div class="wind-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+      <article class="metric-card"><div class="metric-label">DAYLIGHT <span>◷</span></div><div class="metric-value" id="daylight">10h 42m</div><div class="metric-note">A little more light to enjoy</div><div class="daylight-bar"><span></span></div><div class="sun-times"><span>↑ 6:12 AM</span><span>↓ 5:34 PM</span></div></article>
+      <article class="metric-card"><div class="metric-label">AIR QUALITY <span>◌</span></div><div class="metric-value" id="aqi">42<small> AQI</small></div><div class="quality"><span class="quality-dot"></span><b id="aqiLabel">Good</b></div><div class="metric-note">A breath of fresh air</div><a href="#air-history" class="text-link">View air history ↗</a></article>
+      <article class="metric-card"><div class="metric-label">MOON PHASE <span>☾</span></div><div class="moon-row"><div class="moon">🌔</div><div><div class="moon-name" id="moonName">Waxing gibbous</div><div class="metric-note">A little night-sky magic</div></div></div><div class="moon-progress"><span></span></div><div class="metric-note">Illumination <b id="moonIllum">78%</b></div></article>
+    </section>
+
+    <section class="nature-strip">
+      <div class="strip-title"><span class="eyebrow">BEYOND THE WEATHER</span><h2>Little signs of nature</h2></div>
+      <div class="nature-item"><span class="nature-icon water">≈</span><div><small>RIVER LEVEL</small><b id="riverLevel">Normal</b><span>Teesta · illustrative</span></div><span class="trend">↗</span></div>
+      <div class="nature-item"><span class="nature-icon soil">♧</span><div><small>SOIL MOISTURE</small><b id="soilMoisture">Healthy · 38%</b><span>Surface conditions</span></div></div>
+      <div class="nature-item"><span class="nature-icon bird">⌁</span><div><small>BIRD SIGHTINGS</small><b>12 nearby</b><span>Community observations</span></div><span class="trend">↗</span></div>
+    </section>
+
+    <section class="insights-section" id="insights">
+      <div class="section-head"><div><div class="eyebrow">A CLOSER LOOK</div><h2>Today's little insights</h2></div><div class="carousel-controls"><button id="prevInsight">←</button><button id="nextInsight">→</button></div></div>
+      <div class="insight-rail" id="insightRail">
+        <article class="insight-card insight-green"><div class="insight-symbol">✺</div><span class="eyebrow">A GOOD MOMENT</span><h3>Catch the softer<br>morning light.</h3><p>The air is cooler and the breeze is calm before noon.</p><span class="insight-link">Make it a morning ↗</span></article>
+        <article class="insight-card insight-blue"><div class="insight-symbol">◒</div><span class="eyebrow">SKY WATCH</span><h3>A bright stretch<br>ahead.</h3><p>Cloud cover may ease later. Keep an eye on the horizon.</p><span class="insight-link">See the forecast ↗</span></article>
+        <article class="insight-card insight-peach"><div class="insight-symbol">♧</div><span class="eyebrow">NATURE NOTE</span><h3>Listen for the<br>little things.</h3><p>Look for bulbuls and sunbirds around leafy edges.</p><span class="insight-link">Explore nearby ↗</span></article>
+        <article class="insight-card insight-lilac"><div class="insight-symbol">☾</div><span class="eyebrow">AFTER DARK</span><h3>Save a moment<br>for the moon.</h3><p>Take a quiet pause outside after sunset.</p><span class="insight-link">Night-sky notes ↗</span></article>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="history-card" id="air-history"><div class="section-head compact"><div><div class="eyebrow">AIR QUALITY · LAST 24 HOURS</div><h2>A breath of perspective</h2></div><span class="good-pill">● Good air</span></div><div class="chart-wrap"><div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><svg class="chart" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Air quality trend chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#91bca0" stop-opacity=".34"/><stop offset="1" stop-color="#91bca0" stop-opacity="0"/></linearGradient></defs><path d="M0 88 C35 78 45 94 75 82 S125 62 150 73 S195 96 225 78 S275 67 300 75 S345 55 375 65 S425 78 450 58 S500 65 525 48 S570 55 600 42 L600 150 L0 150Z" fill="url(#area)"/><path d="M0 88 C35 78 45 94 75 82 S125 62 150 73 S195 96 225 78 S275 67 300 75 S345 55 375 65 S425 78 450 58 S500 65 525 48 S570 55 600 42" fill="none" stroke="#5c9673" stroke-width="3" stroke-linecap="round"/></svg></div><div class="chart-x"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>NOW</span></div><p class="chart-note">Illustrative trend until live air-quality data is available for your location.</p></article>
+      <article class="trails-card" id="trails"><div class="trail-photo"><span class="trail-tag">NEARBY ESCAPE</span><span class="trail-distance">↗ 4.2 km</span></div><div class="trail-content"><div class="eyebrow">A TRAIL TO TRY</div><h2>Find a slower path.</h2><p>Explore green spaces and walking routes around your area.</p><button class="outline-btn" id="trailBtn">Explore trails ↗</button></div></article>
+    </section>
+    <div class="disclaimer">Nature Today brings environmental signals together in one place. Some nature observations and local indicators are demo content and should not be used for safety-critical decisions.</div>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#"><span class="brand-mark">✳</span><span>nature<span class="brand-light">today</span></span></a><span>Take the long way home.</span><span>Made for the curious outdoors · © 2026</span></footer>
+
+  <button class="agent-fab" id="agentFab"><span>✦</span> Ask Nature AI</button>
+  <aside class="agent-panel" id="agentPanel" aria-label="Nature AI assistant">
+    <div class="agent-head"><div class="agent-avatar">✦</div><div><b>Nature AI</b><small>Your thoughtful outdoor guide</small></div><button id="agentClose">×</button></div>
+    <div class="agent-welcome" id="agentWelcome"><div class="welcome-spark">✳</div><h3>Where shall we wander?</h3><p>Ask me to plan a day outside, explain today's conditions, or find a gentle way to connect with nature.</p><div class="suggestions"><button>Plan a 2-hour outdoor break</button><button>Is today good for a walk?</button><button>What should I pack?</button></div></div>
+    <div class="chat-log" id="chatLog"></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask Nature AI anything..." autocomplete="off" /><button aria-label="Send">↑</button></form>
+    <div class="ai-note">AI can make mistakes. Check local alerts before heading out.</div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
