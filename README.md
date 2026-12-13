@@ -6,14 +6,14 @@ A responsive, Vercel-ready outdoor dashboard with a built-in AI guide.
 - Calm responsive dashboard with Outdoor Index, weather, wind, daylight, AQI, moon phase, river/soil/bird indicators, AQI history, and trail feature.
 - Live weather and air-quality data from the free Open-Meteo APIs.
 - Optional browser geolocation (the app works if permission is declined).
-- Nature AI chat panel. Without a key it uses a local demo assistant; with a Gemini key it uses Gemini 2.0 Flash through a serverless API route.
+- Nature Today chat panel with built-in browser-based demo replies. It works without an API key or serverless AI function; it is a guided demo assistant, not a generative AI model.
 - Vercel deployment configuration.
 
 ## Deploy to Vercel
 1. Unzip this project.
 2. Import the folder into a Git repository, or drag the project folder into Vercel's deployment flow.
 3. Vercel detects the Vite app and builds the static frontend plus `/api/agent`.
-4. For live Gemini-powered answers, add `GEMINI_API_KEY` in **Project → Settings → Environment Variables**, then redeploy. The site still works without it, using demo replies.
+4. The chat works without an API key using built-in demo replies. For open-ended generative AI answers, a separate AI provider and a securely configured server-side API key would be required.
 
 ## Run locally
 ```bash
@@ -32,4 +32,4 @@ Weather and US AQI are fetched from Open-Meteo. The river level, soil moisture, 
 - Edit `index.html` for content and dashboard cards.
 - Edit `style.css` for visual styling.
 - Edit `main.js` for frontend data and assistant behavior.
-- Edit `api/agent.js` to change the AI provider or system prompt.
+- Edit `main.js` to change the built-in demo assistant replies. An optional server-side API can be added later for generative AI.
