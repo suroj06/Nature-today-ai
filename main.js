@@ -1,12 +1,19 @@
 const $ = (id) => document.getElementById(id);
-const state = { location: "Siliguri, IN", weather: null, aqi: null };
+const state = { location: "Siliguri, IN", weather: null, aqi: null, latitude: 26.7271, longitude: 88.3953 };
 const date = new Date();
 $("dateLabel").textContent = date.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}).toUpperCase();
 $("dismissAd").addEventListener("click",()=>document.querySelector(".announcement").remove());
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
 function setOutdoor(score){$("outdoorScore").textContent=score;$("scoreBar").style.width=score+"%";$("outdoorGrade").textContent=score>75?"Lovely day":score>55?"Fair conditions":"Take it gently";$("bestWindow").textContent=score>70?"10 AM – 1 PM":"Late morning";}
-function renderWeather(data){state.weather=data;const c=Math.round(data.current.temperature_2m);$("temperature").innerHTML=`${c}°<small>C</small>`;$("feelsLike").textContent=Math.round(data.current.apparent_temperature)+"°";$("wind").innerHTML=`${Math.round(data.current.wind_speed_10m)}<small> km/h</small>`;const code=data.current.weather_code;const desc=code===0?"Clear skies":code<3?"Partly cloudy":code<50?"Cloudy":code<70?"Rain nearby":code<80?"Showers possible":"Weather changing";$("weatherDesc").textContent=desc;let score=Math.max(28,Math.min(96,Math.round(92-Math.abs(c-23)*2-data.current.wind_speed_10m*.5-(code>=51?18:0))));setOutdoor(score);$("updatedAt").textContent="Live weather · just now";}
-async function getWeather(lat=26.7271,lon=88.3953,name="Siliguri, IN"){try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=sunrise,sunset&timezone=auto`;const r=await fetch(url);if(!r.ok)throw Error("weather unavailable");const d=await r.json();renderWeather(d);state.location=name;$("locationName").textContent=name;if(d.daily){const rise=new Date(d.daily.sunrise[0]),set=new Date(d.daily.sunset[0]);const mins=(set-rise)/60000;$("daylight").textContent=`${Math.floor(mins/60)}h ${Math.round(mins%60)}m`;}$("updatedAt").textContent="Live weather · "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}catch(e){toast("Could not refresh live weather. Showing sample conditions.");}}
+function renderWeather(data){state.weather=data;const c=Math.round(data.current.temperature_2m);$("temperature").innerHTML=`${c}°<small>C</small>`;$("feelsLike").textContent=Math.round(data.current.apparent_temperature)+"°";$("wind").innerHTML=`${Math.round(data.current.wind_speed_10m)}<small> km/h</small>`;const code=data.current.weather_code;const desc=code===0?"Clear skies":code<3?"Partly cloudy":code<50?"Cloudy":code<70?"Rain nearby":code<80?"Showers possible":"Weather changing";$("weatherDesc").textContent=desc;let score=Math.max(28,Math.min(96,Math.round(92-Math.abs(c-23)*2-data.current.wind_speed_10m*.5-(code>=51?18:0))));setOutdoor(score);renderForecast(data);$("updatedAt").textContent="Live weather · just now";}
+function weatherIcon(code){if(code===0)return "☀️";if(code<=2)return "🌤️";if(code===3)return "☁️";if(code<50)return "🌫️";if(code<70)return "🌧️";if(code<80)return "🌨️";return "⛈️";}
+function renderForecast(data){
+ const hourly=data.hourly, daily=data.daily;
+ if(hourly?.time){const now=new Date();let start=hourly.time.findIndex(t=>new Date(t)>=now);if(start<0)start=0;const items=hourly.time.slice(start,start+8).map((t,i)=>{const n=start+i;const label=i===0?"Now":new Date(t).toLocaleTimeString([], {hour:"numeric"});return `<div class="hour-item"><span>${label}</span><b>${weatherIcon(hourly.weather_code[n])}</b><strong>${Math.round(hourly.temperature_2m[n])}°</strong><small>☂ ${hourly.precipitation_probability[n]??0}%</small></div>`;});$("hourlyForecast").innerHTML=items.join("");}
+ if(daily?.time){const items=daily.time.map((t,i)=>`<div class="daily-item"><span>${i===0?"Today":new Date(t+"T12:00:00").toLocaleDateString([], {weekday:"short"})}</span><b>${weatherIcon(daily.weather_code[i])}</b><span class="daily-rain">☂ ${daily.precipitation_probability_max?.[i]??0}%</span><strong>${Math.round(daily.temperature_2m_max[i])}° <small>${Math.round(daily.temperature_2m_min[i])}°</small></strong></div>`);$("dailyForecast").innerHTML=items.join("");}
+ if(data.daily?.sunrise?.[0]&&data.daily?.sunset?.[0]){$("daylight").textContent=(()=>{const a=new Date(data.daily.sunrise[0]),b=new Date(data.daily.sunset[0]),m=(b-a)/60000;return `${Math.floor(m/60)}h ${Math.round(m%60)}m`;})();const fmt=v=>new Date(v).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});document.querySelector(".sun-times").innerHTML=`<span>↑ ${fmt(data.daily.sunrise[0])}</span><span>↓ ${fmt(data.daily.sunset[0])}</span>`;}
+}
+async function getWeather(lat=26.7271,lon=88.3953,name="Siliguri, IN"){try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&forecast_days=7&timezone=auto`;const r=await fetch(url);if(!r.ok)throw Error("weather unavailable");const d=await r.json();renderWeather(d);state.latitude=lat;state.longitude=lon;state.location=name;$("locationName").textContent=name;if(d.daily){const rise=new Date(d.daily.sunrise[0]),set=new Date(d.daily.sunset[0]);const mins=(set-rise)/60000;$("daylight").textContent=`${Math.floor(mins/60)}h ${Math.round(mins%60)}m`;}$("updatedAt").textContent="Live weather · "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}catch(e){toast("Could not refresh live weather. Showing sample conditions.");}}
 async function getAQI(lat=26.7271,lon=88.3953){try{const r=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi`);if(!r.ok)throw Error();const d=await r.json();const v=d.current.us_aqi;$("aqi").innerHTML=`${Math.round(v)}<small> AQI</small>`;$("aqiLabel").textContent=v<=50?"Good":v<=100?"Moderate":v<=150?"Unhealthy for sensitive groups":"Unhealthy";}catch(e){/* keep sample AQI */}}
 async function searchPlaceWeather(query){
   const status=$("placeSearchStatus"),button=$("placeSearchBtn");
@@ -26,7 +33,7 @@ async function searchPlaceWeather(query){
   finally{button.disabled=false;}
 }
 $("placeSearchForm").addEventListener("submit",event=>{event.preventDefault();const query=$("placeSearchInput").value.trim();if(query)searchPlaceWeather(query);});
-async function refresh(){toast("Refreshing outdoor conditions…");await Promise.all([getWeather(),getAQI()]);$("placeSearchStatus").textContent="Showing weather for Siliguri, IN.";}
+async function refresh(){toast("Refreshing outdoor conditions…");await Promise.all([getWeather(state.latitude,state.longitude,state.location),getAQI(state.latitude,state.longitude)]);$("placeSearchStatus").textContent=`Showing weather for ${state.location}.`;}
 $("refreshBtn").addEventListener("click",refresh);
 $("trailBtn").addEventListener("click",()=>toast("Trail discovery is coming soon."));
 $("prevInsight").onclick=()=>$("insightRail").scrollBy({left:-260,behavior:"smooth"});
@@ -84,10 +91,11 @@ async function sendMessage(text){
   log.appendChild(typing);
   log.scrollTop=log.scrollHeight;
 
-  // Works entirely in the browser: no Gemini key, serverless API, or paid AI account required.
-  // This is a guided demo assistant, not a generative AI model.
-  await new Promise(resolve=>setTimeout(resolve,350));
-  typing.textContent=localReply(q);
+  try {
+    const response=await fetch("/api/agent",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,context:{location:state.location,temperature:state.weather?.current?.temperature_2m,weather:$("weatherDesc").textContent,aqi:$("aqi").textContent}})});
+    if(response.ok){const data=await response.json();typing.textContent=(data.mode==="gemini"&&data.reply)?data.reply:localReply(q);}
+    else typing.textContent=localReply(q);
+  } catch { typing.textContent=localReply(q); }
   log.scrollTop=log.scrollHeight;
 }
 $("chatForm").addEventListener("submit",e=>{e.preventDefault();sendMessage();});

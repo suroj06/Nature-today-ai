@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#edf4ee" />
-  <meta name="description" content="Nature Today — a calm, AI-powered outdoor dashboard." />
+  <meta name="description" content="Nature Today: live weather, air quality, hourly conditions and a 7-day forecast for places around the world." />
+  <meta name="keywords" content="weather, forecast, air quality, AQI, outdoor planner, nature" />
+  <meta property="og:title" content="Nature Today — Your day, outdoors" />
+  <meta property="og:description" content="Explore live weather and nature conditions for any place." />
   <title>Nature Today — Your day, outdoors</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +18,7 @@
   <div class="announcement"><span class="pulse"></span> A little more outside, a little more often <button id="dismissAd" aria-label="Dismiss">×</button></div>
   <header class="nav wrap">
     <a class="brand" href="#"><span class="brand-mark">✳</span><span>nature<span class="brand-light">today</span></span></a>
-    <nav><a class="active" href="#today">Today</a><a href="#insights">Explore</a><a href="#trails">Trails</a></nav>
+    <nav><a class="active" href="#today">Today</a><a href="#forecast">Forecast</a><a href="#insights">Explore</a><a href="#about">About</a></nav>
     <div class="nav-right"><span class="location"><span>⌖</span> <span id="locationName">Siliguri, IN</span></span><button class="icon-btn" id="refreshBtn" title="Refresh data">↻</button><button class="avatar" id="agentOpen" title="Open AI guide">✦</button></div>
   </header>
 
@@ -60,6 +63,11 @@
       <article class="metric-card"><div class="metric-label">MOON PHASE <span>☾</span></div><div class="moon-row"><div class="moon">🌔</div><div><div class="moon-name" id="moonName">Waxing gibbous</div><div class="metric-note">A little night-sky magic</div></div></div><div class="moon-progress"><span></span></div><div class="metric-note">Illumination <b id="moonIllum">78%</b></div></article>
     </section>
 
+    <section class="forecast-section" id="forecast">
+      <div class="section-head"><div><div class="eyebrow">PLAN AHEAD</div><h2>Hourly & 7-day forecast</h2></div><span class="live"><i></i> LIVE FORECAST</span></div>
+      <div class="forecast-panel"><div class="forecast-heading"><b>Next hours</b><span>Local time · selected place</span></div><div class="hourly-list" id="hourlyForecast"><div class="forecast-placeholder">Loading hourly forecast…</div></div><div class="forecast-heading week-heading"><b>Next 7 days</b><span>Daily outlook</span></div><div class="daily-list" id="dailyForecast"><div class="forecast-placeholder">Loading 7-day forecast…</div></div></div>
+    </section>
+
     <section class="nature-strip">
       <div class="strip-title"><span class="eyebrow">BEYOND THE WEATHER</span><h2>Little signs of nature</h2></div>
       <div class="nature-item"><span class="nature-icon water">≈</span><div><small>RIVER LEVEL</small><b id="riverLevel">Normal</b><span>Teesta · illustrative</span></div><span class="trend">↗</span></div>
@@ -81,10 +89,14 @@
       <article class="history-card" id="air-history"><div class="section-head compact"><div><div class="eyebrow">AIR QUALITY · LAST 24 HOURS</div><h2>A breath of perspective</h2></div><span class="good-pill">● Good air</span></div><div class="chart-wrap"><div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><svg class="chart" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Air quality trend chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#91bca0" stop-opacity=".34"/><stop offset="1" stop-color="#91bca0" stop-opacity="0"/></linearGradient></defs><path d="M0 88 C35 78 45 94 75 82 S125 62 150 73 S195 96 225 78 S275 67 300 75 S345 55 375 65 S425 78 450 58 S500 65 525 48 S570 55 600 42 L600 150 L0 150Z" fill="url(#area)"/><path d="M0 88 C35 78 45 94 75 82 S125 62 150 73 S195 96 225 78 S275 67 300 75 S345 55 375 65 S425 78 450 58 S500 65 525 48 S570 55 600 42" fill="none" stroke="#5c9673" stroke-width="3" stroke-linecap="round"/></svg></div><div class="chart-x"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>NOW</span></div><p class="chart-note">Illustrative trend until live air-quality data is available for your location.</p></article>
       <article class="trails-card" id="trails"><div class="trail-photo"><span class="trail-tag">NEARBY ESCAPE</span><span class="trail-distance">↗ 4.2 km</span></div><div class="trail-content"><div class="eyebrow">A TRAIL TO TRY</div><h2>Find a slower path.</h2><p>Explore green spaces and walking routes around your area.</p><button class="outline-btn" id="trailBtn">Explore trails ↗</button></div></article>
     </section>
-    <div class="disclaimer">Nature Today brings environmental signals together in one place. Some nature observations and local indicators are demo content and should not be used for safety-critical decisions.</div>
+    <section class="info-grid" id="about">
+      <article><div class="eyebrow">ABOUT NATURE TODAY</div><h2>A clearer view of the outdoors.</h2><p>Nature Today brings weather and air-quality information together to help you plan everyday outdoor time. Weather and AQI are provided by Open-Meteo; always check official local alerts for important decisions.</p></article>
+      <article id="contact"><div class="eyebrow">CONTACT & FEEDBACK</div><h2>Help us grow.</h2><p>Found an issue or have an idea? Send feedback to the site owner through your preferred contact channel.</p><span class="text-link">Contact details can be added by the site owner.</span><p class="privacy-copy" id="privacy">Privacy: this demo does not create user accounts. Search requests are sent to Open-Meteo to retrieve location and forecast data. Browser location is optional and only used after permission.</p></article>
+    </section>
+    <div class="disclaimer">Weather and air-quality readings are live when available. Nature observations, trail suggestions and outdoor scores may be illustrative. This site is not an emergency or medical service.</div>
   </main>
 
-  <footer class="footer wrap"><a class="brand" href="#"><span class="brand-mark">✳</span><span>nature<span class="brand-light">today</span></span></a><span>Take the long way home.</span><span>Made for the curious outdoors · © 2026</span></footer>
+  <footer class="footer wrap"><a class="brand" href="#"><span class="brand-mark">✳</span><span>nature<span class="brand-light">today</span></span></a><span>Take the long way home.</span><span><a href="#about">About</a> · <a href="#contact">Contact</a> · <a href="#privacy">Privacy</a> · © 2026</span></footer>
 
   <button class="agent-fab" id="agentFab"><span>✦</span> Ask Nature AI</button>
   <aside class="agent-panel" id="agentPanel" aria-label="Nature AI assistant">
@@ -92,7 +104,7 @@
     <div class="agent-welcome" id="agentWelcome"><div class="welcome-spark">✳</div><h3>Where shall we wander?</h3><p>Ask me to plan a day outside, explain today's conditions, or find a gentle way to connect with nature.</p><div class="suggestions"><button>Plan a 2-hour outdoor break</button><button>Is today good for a walk?</button><button>What should I pack?</button></div></div>
     <div class="chat-log" id="chatLog"></div>
     <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask Nature AI anything..." autocomplete="off" /><button aria-label="Send">↑</button></form>
-    <div class="ai-note">Demo guide · Uses dashboard data and built-in replies; not a live generative AI. Check local alerts before heading out.</div>
+    <div class="ai-note">AI replies need a configured Gemini API key; otherwise this uses built-in demo guidance. Check local alerts before heading out.</div>
   </aside>
   <div class="toast" id="toast"></div>
   <script type="module" src="/main.js"></script>

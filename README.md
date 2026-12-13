@@ -33,3 +33,16 @@ Weather and US AQI are fetched from Open-Meteo. The river level, soil moisture, 
 - Edit `style.css` for visual styling.
 - Edit `main.js` for frontend data and assistant behavior.
 - Edit `main.js` to change the built-in demo assistant replies. An optional server-side API can be added later for generative AI.
+
+
+## Professional dashboard features
+- Search weather by city, town or place (Open-Meteo Geocoding).
+- Current conditions, hourly forecast and 7-day forecast.
+- Live current US AQI when the air-quality service is available.
+- Optional browser geolocation (only after the visitor grants permission).
+- Responsive layout, About, Contact and Privacy information sections.
+
+## Optional generative AI assistant
+The assistant uses built-in demo guidance if no key is configured. To enable Gemini-generated answers, add `GEMINI_API_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy. Never put the key in frontend JavaScript or commit it to GitHub. The API route is `/api/agent`.
+
+Weather and air-quality services are provided by Open-Meteo. Availability and coverage can vary. Nature observations and trail suggestions are illustrative, not live verified reports.
