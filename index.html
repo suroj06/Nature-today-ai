@@ -35,7 +35,16 @@
       </div>
     </section>
 
-    <section class="section-head"><div><div class="eyebrow">THE DAILY OUTLOOK</div><h2>Today, in the open air</h2></div><div class="day-toggle"><span>YOUR AREA</span><span class="live"><i></i> LIVE</span></div></section>
+    <section class="weather-search" aria-label="Search weather by place">
+      <div class="weather-search-copy"><span class="eyebrow">EXPLORE WEATHER ANYWHERE</span><h2>Weather in any place</h2><p>Enter a city, town or village to see its current weather.</p></div>
+      <form id="placeSearchForm" class="place-search-form">
+        <span aria-hidden="true">⌕</span>
+        <input id="placeSearchInput" type="search" placeholder="Search city or place (e.g. Kolkata)" autocomplete="off" required />
+        <button id="placeSearchBtn" type="submit">Search</button>
+      </form>
+      <p id="placeSearchStatus" class="place-search-status" role="status">Showing weather for your current dashboard location.</p>
+    </section>
+    <section class="section-head"><div><div class="eyebrow">THE DAILY OUTLOOK</div><h2>Today, in the open air</h2></div><div class="day-toggle"><span>SELECTED PLACE</span><span class="live"><i></i> LIVE</span></div></section>
     <section class="dashboard">
       <article class="outdoor-card">
         <div class="card-top"><span>OUTDOOR INDEX</span><span class="info">ⓘ</span></div>
